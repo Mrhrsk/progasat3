@@ -3,1021 +3,895 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PyGame Crash Course — Grade 12 Term 3 Exam Prep</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>PyGame from Zero — Grade 12 Term 3</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0e14;--bg2:#111620;--bg3:#161c28;
+  --surface:#1a2030;--surface2:#1f2738;
+  --border:#2a3348;--border2:#354058;
+  --text:#d4dae8;--text2:#8892a8;--text3:#5c6580;
+  --orange:#ff8c42;--teal:#2dd4a8;--pink:#f472b6;
+  --blue:#60a5fa;--yellow:#fbbf24;--red:#f87171;--green:#4ade80;
+  --purple:#a78bfa;
+  --code-bg:#0d1117;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;line-height:1.75;font-size:16.5px}
 
-:root {
-  --bg: #0a0a0f;
-  --bg2: #12121a;
-  --bg3: #1a1a26;
-  --surface: #1e1e2e;
-  --border: #2a2a3d;
-  --text: #e0e0ec;
-  --text-dim: #8888a0;
-  --accent: #7c5cff;
-  --accent2: #ff6b9d;
-  --accent3: #00d4aa;
-  --accent4: #ffb347;
-  --code-bg: #161622;
-  --green: #00d4aa;
-  --red: #ff5577;
-  --yellow: #ffcc00;
-  --blue: #5cb8ff;
-}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,14,20,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:52px;display:flex;align-items:center;padding:0 20px;gap:6px;overflow-x:auto}
+nav a{color:var(--text2);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:5px 10px;border-radius:6px;white-space:nowrap;transition:.2s}
+nav a:hover{color:var(--orange);background:rgba(255,140,66,0.08)}
+nav .brand{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:var(--orange);margin-right:10px;flex-shrink:0}
 
-html { scroll-behavior: smooth; }
+.hero{padding:100px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(circle,rgba(255,140,66,0.08),transparent 70%);pointer-events:none}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;color:#fff;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:var(--text2);max-width:600px;margin:0 auto;font-size:1rem}
+.hero .tag{display:inline-block;margin-top:14px;background:var(--surface);border:1px solid var(--border);padding:5px 14px;border-radius:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal)}
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.7;
-  font-size: 16px;
-}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+section{padding:50px 0 36px;border-top:1px solid var(--border)}
+section:first-of-type{border:none}
 
-/* ── NAV ── */
-.topnav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(10,10,15,0.85);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 24px;
-  display: flex; align-items: center; gap: 8px;
-  height: 56px;
-  overflow-x: auto;
-}
-.topnav a {
-  color: var(--text-dim); text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; letter-spacing: 0.5px;
-  padding: 6px 12px; border-radius: 6px;
-  white-space: nowrap;
-  transition: all 0.2s;
-}
-.topnav a:hover, .topnav a:focus { color: var(--accent); background: rgba(124,92,255,0.1); }
-.topnav .logo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700; font-size: 15px;
-  color: var(--accent); margin-right: 12px;
-  flex-shrink: 0;
-}
+h2{font-family:'Outfit',sans-serif;font-size:1.55rem;font-weight:700;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 .n{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--orange);background:rgba(255,140,66,0.1);padding:3px 8px;border-radius:4px}
+.sub{color:var(--text2);font-size:.9rem;margin-bottom:18px}
+h3{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:600;color:var(--pink);margin:26px 0 8px}
+p{margin-bottom:12px}
+strong{color:#fff}
 
-/* ── HERO ── */
-.hero {
-  padding: 120px 24px 60px;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 0%, rgba(124,92,255,0.15) 0%, transparent 60%);
-}
-.hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  font-weight: 700;
-  background: linear-gradient(135deg, #7c5cff, #ff6b9d, #00d4aa);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  margin-bottom: 12px;
-}
-.hero p { color: var(--text-dim); max-width: 640px; margin: 0 auto; font-size: 1.05rem; }
-.badge {
-  display: inline-block; margin-top: 16px;
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 6px 16px; border-radius: 20px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; color: var(--accent3);
-}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:12px 0 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;position:relative;color:#c9d1d9}
+pre .t{position:absolute;top:6px;right:10px;font-size:9px;color:var(--text3);background:var(--bg);padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px}
+.c{color:#6a737d;font-style:italic}
+.k{color:#ff7b72}
+.f{color:#79c0ff}
+.s{color:#a5d6ff}
+.nu{color:#ffa657}
+.b{color:#ff7b72}
+.ic{background:rgba(255,140,66,0.1);color:var(--orange);padding:2px 6px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:.88em}
 
-/* ── LAYOUT ── */
-.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0}
+.card.concept{border-left:3px solid var(--teal)}
+.card.pattern{border-left:3px solid var(--orange)}
+.card.warning{border-left:3px solid var(--yellow)}
+.card.think{border-left:3px solid var(--purple);background:rgba(167,139,250,0.04)}
+.cl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.card.concept .cl{color:var(--teal)}
+.card.pattern .cl{color:var(--orange)}
+.card.warning .cl{color:var(--yellow)}
+.card.think .cl{color:var(--purple)}
 
-section {
-  padding: 56px 0 40px;
-  border-top: 1px solid var(--border);
-}
-section:first-of-type { border-top: none; }
+.diagram{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:14px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;white-space:pre;overflow-x:auto;color:var(--text2)}
+.diagram em{font-style:normal;color:var(--orange)}
+.diagram strong{color:var(--teal);font-weight:500}
+.diagram u{text-decoration:none;color:var(--pink)}
 
-h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.7rem; font-weight: 700;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 10px;
-}
-h2 .num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem; color: var(--accent);
-  background: rgba(124,92,255,0.12);
-  padding: 3px 8px; border-radius: 4px;
-}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+th{background:var(--bg3);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:.5px}
 
-h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.15rem; font-weight: 600;
-  color: var(--accent2);
-  margin: 28px 0 10px;
-}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.grid2 .g{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px}
+.grid2 .g .gl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;margin-bottom:6px}
 
-p { margin-bottom: 14px; }
+.step{display:flex;gap:14px;margin:14px 0}
+.step-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-body{flex:1}
 
-/* ── CODE BLOCKS ── */
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
-  overflow-x: auto;
-  margin: 14px 0 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13.5px;
-  line-height: 1.65;
-  position: relative;
-}
-pre .label {
-  position: absolute; top: 8px; right: 12px;
-  font-size: 10px; color: var(--text-dim);
-  background: var(--bg); padding: 2px 8px;
-  border-radius: 4px; letter-spacing: 0.5px;
-}
-code { font-family: 'JetBrains Mono', monospace; }
-.inline-code {
-  background: rgba(124,92,255,0.12);
-  color: var(--accent);
-  padding: 2px 7px; border-radius: 4px;
-  font-size: 0.9em;
-}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--text3);font-size:12px}
 
-/* ── KEYWORD HIGHLIGHTS ── */
-.kw { color: #c792ea; }
-.fn { color: #82aaff; }
-.str { color: #c3e88d; }
-.num { color: #f78c6c; }
-.cm { color: #546e7a; font-style: italic; }
-.op { color: #89ddff; }
-.var { color: #eeffff; }
-.bool { color: #ff5370; }
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.toc a{background:var(--surface);border:1px solid var(--border);color:var(--text2);text-decoration:none;padding:5px 12px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;transition:.2s}
+.toc a:hover{border-color:var(--orange);color:var(--orange)}
 
-/* ── CARDS / BOXES ── */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px 24px;
-  margin: 16px 0;
-}
-.card.tip {
-  border-left: 3px solid var(--accent3);
-}
-.card.warn {
-  border-left: 3px solid var(--accent4);
-}
-.card.exam {
-  border-left: 3px solid var(--accent2);
-  background: rgba(255,107,157,0.04);
-}
-.card-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.card.tip .card-title { color: var(--accent3); }
-.card.warn .card-title { color: var(--accent4); }
-.card.exam .card-title { color: var(--accent2); }
+.scrollfix{scroll-margin-top:60px}
 
-/* ── TABLE ── */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 14px 0 18px;
-  font-size: 14px;
-}
-th, td {
-  border: 1px solid var(--border);
-  padding: 10px 14px;
-  text-align: left;
-}
-th {
-  background: var(--bg3);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; letter-spacing: 0.5px;
-  color: var(--accent);
-}
-td code { font-size: 13px; }
+.analogy{background:linear-gradient(135deg,rgba(255,140,66,0.05),rgba(45,212,168,0.05));border:1px dashed var(--border2);border-radius:10px;padding:16px 18px;margin:14px 0;font-size:.95rem}
+.analogy::before{content:'🧠 ';font-size:1.1rem}
 
-/* ── TOPIC GRID ── */
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-  margin: 20px 0;
-}
-.topic-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.topic-card .icon { font-size: 1.6rem; margin-bottom: 8px; }
-.topic-card h4 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.95rem; font-weight: 600;
-  margin-bottom: 4px;
-}
-.topic-card p { font-size: 0.85rem; color: var(--text-dim); margin: 0; }
-
-/* ── MARKS PILL ── */
-.marks {
-  display: inline-block;
-  background: rgba(255,107,157,0.15);
-  color: var(--accent2);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; padding: 2px 8px;
-  border-radius: 4px; margin-left: 8px;
-}
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 24px;
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 13px;
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 640px) {
-  .topnav { gap: 4px; padding: 0 12px; }
-  .topnav a { font-size: 11px; padding: 4px 8px; }
-  pre { font-size: 12px; padding: 14px; }
-  .container { padding: 0 16px; }
-  section { padding: 40px 0 30px; }
-}
-
-/* ── SCROLL INDICATOR ── */
-.section-link { scroll-margin-top: 64px; }
-
-/* ── QUICK-REF GRID ── */
-.ref-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 14px 0;
-}
-@media (max-width: 640px) { .ref-grid { grid-template-columns: 1fr; } }
-.ref-item {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
-}
-.ref-item .ref-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--accent); margin-bottom: 4px;
-}
-.ref-item code { font-size: 13px; }
-
-/* toc */
-.toc {
-  display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;
-}
-.toc a {
-  display: inline-block;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: 'JetBrains Mono', monospace;
-  transition: all 0.2s;
-}
-.toc a:hover { border-color: var(--accent); color: var(--accent); }
-.toc a span { color: var(--text-dim); margin-right: 4px; }
+.reveal{margin:14px 0}
+.reveal summary{cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;color:var(--purple);font-size:.95rem;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;list-style:none;user-select:none}
+.reveal summary::before{content:'👀 '}
+.reveal summary:hover{border-color:var(--purple)}
+.reveal[open] summary{border-radius:8px 8px 0 0;border-bottom:none}
+.reveal .rb{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:14px 16px}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="topnav">
-  <span class="logo">🎮 PyGame</span>
-  <a href="#gameloop">Game Loop</a>
+<nav>
+  <span class="brand">🎮 PyGame Zero→Hero</span>
+  <a href="#coord">Coordinates</a>
+  <a href="#loop">Game Loop</a>
   <a href="#keyboard">Keyboard</a>
   <a href="#text">Text</a>
-  <a href="#counter">Counter</a>
+  <a href="#events">Events</a>
   <a href="#images">Images</a>
-  <a href="#rects">Rects</a>
+  <a href="#surfaces">Surfaces</a>
   <a href="#movement">Movement</a>
-  <a href="#collision">Collision</a>
-  <a href="#sprites">Sprites</a>
-  <a href="#exam">Exam Guide</a>
+  <a href="#mathcol">Math Collisions</a>
+  <a href="#spritecol">Sprite Collisions</a>
+  <a href="#patterns">Patterns</a>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <h1>PyGame Crash Course</h1>
-  <p>Everything you need for the Grade 12 Term 3 Summative Assessment. All topics, all code patterns, all exam question types — explained from zero.</p>
-  <div class="badge">Unit 12.3A · PyGame · 30 marks · 40 min</div>
+  <h1>PyGame from <em>Zero</em></h1>
+  <p>Not answers to memorize. Actual understanding so you can solve whatever they throw at you tomorrow.</p>
+  <div class="tag">Read → understand → write it yourself</div>
 </div>
 
-<div class="container">
+<div class="wrap">
 
-<!-- TABLE OF CONTENTS -->
 <div class="toc">
-  <a href="#gameloop"><span>01</span> Game Loop</a>
-  <a href="#keyboard"><span>02</span> Keyboard</a>
-  <a href="#text"><span>03</span> Graphic Text</a>
-  <a href="#counter"><span>04</span> Counters</a>
-  <a href="#images"><span>05</span> Images</a>
-  <a href="#rects"><span>06</span> Surfaces &amp; Rects</a>
-  <a href="#movement"><span>07</span> Movement</a>
-  <a href="#collision"><span>08</span> Collisions</a>
-  <a href="#sprites"><span>09</span> Sprite Collide</a>
-  <a href="#exam"><span>10</span> Exam Guide</a>
+  <a href="#coord">Coordinates</a>
+  <a href="#loop">Game Loop</a>
+  <a href="#keyboard">Keyboard</a>
+  <a href="#text">Text</a>
+  <a href="#events">Events &amp; Counters</a>
+  <a href="#images">Images</a>
+  <a href="#surfaces">Surfaces &amp; Rects</a>
+  <a href="#movement">Movement</a>
+  <a href="#mathcol">Math Collisions</a>
+  <a href="#spritecol">Sprite Collisions</a>
+  <a href="#patterns">Quick Patterns</a>
 </div>
 
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 1: GAME LOOP -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="gameloop" class="section-link">
-<h2><span class="num">01</span> The Game Loop — How Every PyGame Program Works</h2>
+<!-- ═══════════════════ COORDINATES ═══════════════════ -->
+<section id="coord" class="scrollfix">
+<h2><span class="n">00</span> The Coordinate System — Understand This First</h2>
+<p class="sub">Everything else depends on this. If you ever get confused about movement — come back here.</p>
 
-<p>Every PyGame program follows the same skeleton. If you understand this, you understand the foundation of everything else.</p>
+<div class="analogy">In math class, Y goes up. In PyGame (and all computer screens), <strong>Y goes DOWN</strong>. The top-left corner is (0, 0). That's the only weird thing you need to accept.</div>
 
-<pre><span class="kw">import</span> <span class="fn">pygame</span>
+<div class="diagram">     <em>(0, 0)</em> ─────────────────────── <em>(800, 0)</em>
+       │                                  │
+       │     x increases →                │
+       │                                  │
+       │     y increases ↓                │
+       │                                  │
+       │          <strong>• (200, 150)</strong>            │
+       │            this dot is 200px     │
+       │            from left, 150px      │
+       │            from top              │
+       │                                  │
+     <em>(0, 600)</em> ──────────────────── <em>(800, 600)</em></div>
 
-pygame.init()                                    <span class="cm"># initialize all pygame modules</span>
-screen = pygame.display.set_mode((<span class="num">800</span>, <span class="num">600</span>))   <span class="cm"># create window (width, height)</span>
-clock = pygame.time.Clock()                      <span class="cm"># create clock for FPS control</span>
-FPS = <span class="num">60</span>
-
-running = <span class="bool">True</span>
-<span class="kw">while</span> running:                                    <span class="cm"># ← THE GAME LOOP</span>
-    <span class="cm"># 1. HANDLE EVENTS</span>
-    <span class="kw">for</span> event <span class="kw">in</span> pygame.event.get():
-        <span class="kw">if</span> event.type == pygame.QUIT:
-            running = <span class="bool">False</span>
-
-    <span class="cm"># 2. UPDATE GAME STATE</span>
-    <span class="cm"># (move objects, check collisions, update scores...)</span>
-
-    <span class="cm"># 3. DRAW EVERYTHING</span>
-    screen.fill((<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>))                       <span class="cm"># clear screen (black)</span>
-    <span class="cm"># draw your stuff here...</span>
-
-    pygame.display.flip()                        <span class="cm"># show everything on screen</span>
-    clock.tick(FPS)                              <span class="cm"># limit to 60 FPS</span>
-
-pygame.quit()                                    <span class="cm"># clean up</span>
-<span class="label">TEMPLATE</span></pre>
-
-<div class="card tip">
-  <div class="card-title">💡 Key Concept</div>
-  The game loop runs <strong>over and over</strong> (60 times per second if FPS=60). Each iteration: handle input → update state → draw screen. That's it. Everything in PyGame happens inside this loop.
+<div class="card concept">
+  <div class="cl">💡 Key Idea</div>
+  Think of it like reading a page: you start at the <strong>top-left</strong>. Going right = x gets bigger. Going to the next line down = y gets bigger.
 </div>
 
-<h3>What does each part do?</h3>
-<table>
-  <tr><th>Code</th><th>Purpose</th></tr>
-  <tr><td><code>pygame.init()</code></td><td>Starts all pygame modules — always call first</td></tr>
-  <tr><td><code>pygame.display.set_mode((w, h))</code></td><td>Creates the window. Returns a <strong>Surface</strong> object</td></tr>
-  <tr><td><code>pygame.event.get()</code></td><td>Gets all events (keyboard, mouse, quit, etc.)</td></tr>
-  <tr><td><code>screen.fill((r, g, b))</code></td><td>Fills screen with a color — clears previous frame</td></tr>
-  <tr><td><code>pygame.display.flip()</code></td><td>Updates the full display — makes drawings visible</td></tr>
-  <tr><td><code>clock.tick(FPS)</code></td><td>Limits frame rate — keeps game speed consistent</td></tr>
-  <tr><td><code>pygame.quit()</code></td><td>Shuts down pygame — call at the end</td></tr>
-</table>
+<div class="grid2">
+  <div class="g">
+    <div class="gl" style="color:var(--teal)">WANT TO GO...</div>
+    ← Left → x gets <strong>smaller</strong><br>
+    → Right → x gets <strong>bigger</strong><br>
+    ↑ Up → y gets <strong>smaller</strong><br>
+    ↓ Down → y gets <strong>bigger</strong>
+  </div>
+  <div class="g">
+    <div class="gl" style="color:var(--pink)">IN CODE THAT MEANS...</div>
+    <code>x -= 5</code> → move left<br>
+    <code>x += 5</code> → move right<br>
+    <code>y -= 5</code> → move up<br>
+    <code>y += 5</code> → move down
+  </div>
+</div>
+
+<div class="card warning">
+  <div class="cl">⚠️ The #1 Mistake</div>
+  People write <code class="ic">y += 5</code> thinking it moves up. <strong>It moves DOWN.</strong> Y is flipped compared to math class. Burn this into your brain.
+</div>
 </section>
 
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 2: KEYBOARD CONTROL -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="keyboard" class="section-link">
-<h2><span class="num">02</span> Keyboard Control <span class="marks">~6 marks</span></h2>
+<!-- ═══════════════════ GAME LOOP ═══════════════════ -->
+<section id="loop" class="scrollfix">
+<h2><span class="n">01</span> The Game Loop — The Engine of Every Game</h2>
+<p class="sub">Every single PyGame program has this structure. Learn the skeleton, fill in the details.</p>
 
-<p>There are two ways to handle keyboard input. The exam focuses on <strong>method 2</strong> (continuous key checking).</p>
+<div class="analogy">A game loop is like a flipbook. Each page (frame) you: erase the old drawing, check what the player is doing, update positions, draw the new frame. Do this 60 times per second and it looks like smooth animation.</div>
 
-<h3>Method 1: Event-based (single key press)</h3>
-<pre><span class="kw">for</span> event <span class="kw">in</span> pygame.event.get():
-    <span class="kw">if</span> event.type == pygame.KEYDOWN:        <span class="cm"># fires ONCE when key is pressed</span>
-        <span class="kw">if</span> event.key == pygame.K_SPACE:
-            print(<span class="str">"Space pressed!"</span>)
-<span class="label">EVENT-BASED</span></pre>
+<pre><span class="k">import</span> <span class="f">pygame</span>
 
-<h3>Method 2: Continuous key checking (used in exam!)</h3>
-<pre>keys = pygame.key.get_pressed()            <span class="cm"># ← EXAM Q1: this method!</span>
+pygame.init()                                    <span class="c"># turn on pygame</span>
+screen = pygame.display.set_mode((<span class="nu">800</span>, <span class="nu">600</span>))   <span class="c"># make a window</span>
+clock = pygame.time.Clock()                      <span class="c"># controls speed</span>
+FPS = <span class="nu">60</span>
 
-<span class="kw">if</span> keys[pygame.K_LEFT]:                     <span class="cm"># left arrow held down</span>
-    x -= <span class="num">5</span>                                  <span class="cm"># move left</span>
-<span class="kw">elif</span> keys[pygame.K_RIGHT]:                  <span class="cm"># right arrow held down</span>
-    x += <span class="num">5</span>                                  <span class="cm"># move right</span>
-<span class="kw">elif</span> keys[pygame.K_UP]:                     <span class="cm"># up arrow held down</span>
-    y -= <span class="num">5</span>                                  <span class="cm"># move up (y decreases!)</span>
-<span class="kw">elif</span> keys[pygame.K_DOWN]:                   <span class="cm"># down arrow held down</span>
-    y += <span class="num">5</span>                                  <span class="cm"># move down (y increases!)</span>
-<span class="label">CONTINUOUS — EXAM PATTERN</span></pre>
+running = <span class="b">True</span>
+<span class="k">while</span> running:                          <span class="c"># ← loop starts here</span>
 
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 1</div>
-  <strong>Q: "State a method that gets the state of all keyboard buttons."</strong><br>
-  <strong>A:</strong> <code class="inline-code">get_pressed()</code> — or more fully: <code class="inline-code">pygame.key.get_pressed()</code>
+    <span class="c"># STEP 1: Check what happened (events)</span>
+    <span class="k">for</span> event <span class="k">in</span> pygame.event.get():
+        <span class="k">if</span> event.type == pygame.QUIT:
+            running = <span class="b">False</span>
+
+    <span class="c"># STEP 2: Update things (move, calculate, etc)</span>
+
+    <span class="c"># STEP 3: Draw everything fresh</span>
+    screen.fill((<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>))              <span class="c"># wipe screen black</span>
+    <span class="c"># ...draw your stuff here...</span>
+    pygame.display.flip()               <span class="c"># show the new frame</span>
+    clock.tick(FPS)                     <span class="c"># wait so it's not too fast</span>
+
+pygame.quit()                           <span class="c"># turn off pygame</span>
+<span class="t">skeleton — memorize this shape</span></pre>
+
+<div class="card pattern">
+  <div class="cl">🔁 The Pattern</div>
+  Every frame repeats: <strong>Events → Update → Draw</strong>. This never changes. If you're asked to add something to a game, figure out which of the 3 steps it belongs to.
 </div>
 
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 2</div>
-  <strong>Q: "Write a code snippet to control movement using K_UP, K_DOWN, K_LEFT, K_RIGHT."</strong><br>
-  Use the pattern above. Each <code class="inline-code">if/elif</code> with the correct key constant and coordinate change = 1 mark each (4 marks total).
+<h3>What does each line do?</h3>
+<div class="step"><div class="step-n">1</div><div class="step-body"><code class="ic">pygame.init()</code> — wakes up all pygame systems. Always goes first.</div></div>
+<div class="step"><div class="step-n">2</div><div class="step-body"><code class="ic">pygame.display.set_mode((800, 600))</code> — creates a window. Returns a <strong>Surface</strong> (the canvas you draw on).</div></div>
+<div class="step"><div class="step-n">3</div><div class="step-body"><code class="ic">pygame.event.get()</code> — grabs every event since the last frame: key presses, clicks, the X button. You loop through and react.</div></div>
+<div class="step"><div class="step-n">4</div><div class="step-body"><code class="ic">screen.fill((0,0,0))</code> — paints the entire screen black. <strong>You do this every frame</strong> or old drawings pile up.</div></div>
+<div class="step"><div class="step-n">5</div><div class="step-body"><code class="ic">pygame.display.flip()</code> — makes your drawings visible. Without this you draw into an invisible buffer.</div></div>
+<div class="step"><div class="step-n">6</div><div class="step-body"><code class="ic">clock.tick(60)</code> — limits to 60 frames per second. Without this the game runs crazy fast.</div></div>
+</section>
+
+<!-- ═══════════════════ KEYBOARD ═══════════════════ -->
+<section id="keyboard" class="scrollfix">
+<h2><span class="n">02</span> Keyboard Control — Making Things Move</h2>
+<p class="sub">Two approaches exist. You need to understand both.</p>
+
+<h3>Approach A: "Is this key being held down right now?"</h3>
+<p>This is for <strong>smooth, continuous movement</strong> — like walking. This is what the exam usually wants.</p>
+
+<div class="card concept">
+  <div class="cl">💡 How it works</div>
+  <code class="ic">pygame.key.get_pressed()</code> takes a snapshot of your entire keyboard. It returns a giant list where every key is either True (held down) or False (not pressed). You then check individual keys in that list.<br><br>
+  This runs every frame (60 times per second), so holding a key = continuous movement.
 </div>
 
-<div class="card warn">
-  <div class="card-title">⚠️ Important — Coordinate System</div>
-  In PyGame, <strong>(0, 0) is the TOP-LEFT corner</strong>.<br>
-  → Moving <strong>UP</strong> means <code>y -= k</code> (y decreases)<br>
-  → Moving <strong>DOWN</strong> means <code>y += k</code> (y increases)<br>
-  → Moving <strong>LEFT</strong> means <code>x -= k</code> (x decreases)<br>
-  → Moving <strong>RIGHT</strong> means <code>x += k</code> (x increases)<br>
-  This is the opposite of math class! Don't confuse UP/DOWN.
+<pre><span class="c"># Take a snapshot of ALL keys right now</span>
+keys = pygame.key.get_pressed()
+
+<span class="c"># Check individual keys and change coordinates</span>
+<span class="k">if</span> keys[pygame.K_LEFT]:      <span class="c"># left arrow held?</span>
+    x -= <span class="nu">5</span>                   <span class="c"># → move left (x decreases)</span>
+<span class="k">elif</span> keys[pygame.K_RIGHT]:   <span class="c"># right arrow held?</span>
+    x += <span class="nu">5</span>                   <span class="c"># → move right (x increases)</span>
+<span class="k">elif</span> keys[pygame.K_UP]:      <span class="c"># up arrow held?</span>
+    y -= <span class="nu">5</span>                   <span class="c"># → move up (y DECREASES!)</span>
+<span class="k">elif</span> keys[pygame.K_DOWN]:    <span class="c"># down arrow held?</span>
+    y += <span class="nu">5</span>                   <span class="c"># → move down (y INCREASES!)</span>
+<span class="t">continuous movement</span></pre>
+
+<h3>Approach B: "Did someone just press this key once?"</h3>
+<p>This is for <strong>one-time actions</strong> — jumping, shooting, pausing. Fires once per press.</p>
+
+<pre><span class="k">for</span> event <span class="k">in</span> pygame.event.get():
+    <span class="k">if</span> event.type == pygame.KEYDOWN:       <span class="c"># a key was JUST pressed</span>
+        <span class="k">if</span> event.key == pygame.K_SPACE:
+            jump()                          <span class="c"># fires ONCE, not every frame</span>
+<span class="t">single press event</span></pre>
+
+<div class="card warning">
+  <div class="cl">⚠️ When to use which</div>
+  <code class="ic">get_pressed()</code> = "Is this key being held?" → for walking, steering<br>
+  <code class="ic">KEYDOWN event</code> = "Was this key just pressed this instant?" → for jumping, shooting<br><br>
+  Exam says "control character movement" → use <code class="ic">get_pressed()</code>.
 </div>
 
-<h3>Common Key Constants</h3>
+<div class="card pattern">
+  <div class="cl">🔧 The Universal Movement Pattern</div>
+  Whenever they ask you to "move an object with keys" — the code structure is always:<br><br>
+  <code class="ic">keys = pygame.key.get_pressed()</code><br>
+  <code class="ic">if keys[pygame.K_SOMETHING]: change_coordinate</code><br><br>
+  You just swap in the right key name and figure out if x or y changes, and whether + or −.
+</div>
+
+<h3>Key name reference</h3>
+<p>All key names follow a pattern: <code class="ic">pygame.K_</code> + the key.</p>
 <table>
   <tr><th>Constant</th><th>Key</th></tr>
-  <tr><td><code>pygame.K_UP</code></td><td>Up arrow</td></tr>
-  <tr><td><code>pygame.K_DOWN</code></td><td>Down arrow</td></tr>
-  <tr><td><code>pygame.K_LEFT</code></td><td>Left arrow</td></tr>
-  <tr><td><code>pygame.K_RIGHT</code></td><td>Right arrow</td></tr>
-  <tr><td><code>pygame.K_SPACE</code></td><td>Space bar</td></tr>
-  <tr><td><code>pygame.K_a</code> ... <code>pygame.K_z</code></td><td>Letter keys</td></tr>
-  <tr><td><code>pygame.K_s</code>, <code>pygame.K_d</code></td><td>S and D keys (used in Q7)</td></tr>
-</table>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 3: GRAPHIC TEXT -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="text" class="section-link">
-<h2><span class="num">03</span> Graphic Text on Screen <span class="marks">~4 marks</span></h2>
-
-<p>To display text in PyGame you need two steps: create a font, then render text into a Surface.</p>
-
-<pre><span class="cm"># Step 1: Create a font object</span>
-font = pygame.font.Font(<span class="bool">None</span>, <span class="num">20</span>)
-<span class="cm">#                       ↑      ↑</span>
-<span class="cm">#                    font    size</span>
-<span class="cm">#                   (None = default system font)</span>
-
-<span class="cm"># Step 2: Render text into a surface</span>
-graphic_text = font.render(<span class="str">"START"</span>, <span class="bool">True</span>, (<span class="num">100</span>, <span class="num">255</span>, <span class="num">100</span>))
-<span class="cm">#                           ↑        ↑         ↑</span>
-<span class="cm">#                         text   antialias   color (R, G, B)</span>
-
-<span class="cm"># Step 3: Draw it on screen</span>
-screen.blit(graphic_text, (<span class="num">50</span>, <span class="num">50</span>))   <span class="cm"># position (x, y)</span>
-<span class="label">TEXT RENDERING</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 3</div>
-  <strong>Q: "Complete the code to create graphic text 'START', font size 20, default font."</strong><br>
-  <code>font = pygame.font.Font(<strong>None</strong>, <strong>20</strong>)</code><br>
-  <code>graphic_text = font.<strong>render</strong>(<strong>"START"</strong>, True, (100, 255, 100))</code><br>
-  4 blanks = 4 marks. The bold words are what you fill in.
-</div>
-
-<h3>Key Parameters</h3>
-<table>
-  <tr><th>Parameter</th><th>Meaning</th></tr>
-  <tr><td><code>None</code> (first arg of Font)</td><td>Use default system font. You can also pass a <code>.ttf</code> file path</td></tr>
-  <tr><td><code>20</code> (second arg)</td><td>Font size in pixels</td></tr>
-  <tr><td><code>"START"</code> (first arg of render)</td><td>The actual text string to display</td></tr>
-  <tr><td><code>True</code> (second arg of render)</td><td>Anti-aliasing ON (smooth edges). Almost always True</td></tr>
-  <tr><td><code>(100, 255, 100)</code></td><td>Text color as RGB tuple</td></tr>
+  <tr><td><code>K_LEFT, K_RIGHT, K_UP, K_DOWN</code></td><td>Arrow keys</td></tr>
+  <tr><td><code>K_a</code> through <code>K_z</code></td><td>Letter keys (always lowercase)</td></tr>
+  <tr><td><code>K_SPACE</code></td><td>Space bar</td></tr>
+  <tr><td><code>K_RETURN</code></td><td>Enter key</td></tr>
+  <tr><td><code>K_s</code>, <code>K_d</code>, <code>K_w</code></td><td>WASD keys (common in games)</td></tr>
 </table>
 
-<h3>Using custom fonts</h3>
-<pre><span class="cm"># Load a specific font file</span>
-font = pygame.font.Font(<span class="str">"arial.ttf"</span>, <span class="num">36</span>)
-
-<span class="cm"># Or use system font by name</span>
-font = pygame.font.SysFont(<span class="str">"arial"</span>, <span class="num">36</span>)
-<span class="label">CUSTOM FONTS</span></pre>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 4: COUNTER -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="counter" class="section-link">
-<h2><span class="num">04</span> Game Counters (Mouse Click Counter) <span class="marks">~2 marks</span></h2>
-
-<p>Counting events (clicks, collisions, time) is essential for game scoring.</p>
-
-<pre>k = <span class="num">0</span>                                          <span class="cm"># ← initialize counter BEFORE the loop</span>
-running = <span class="bool">True</span>
-<span class="kw">while</span> running:
-    screen.fill((<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>))
-    <span class="kw">for</span> event <span class="kw">in</span> pygame.event.get():
-        <span class="kw">if</span> event.type == pygame.QUIT:
-            running = <span class="bool">False</span>
-        <span class="kw">if</span> event.type == pygame.MOUSEBUTTONUP:
-            k += <span class="num">1</span>                              <span class="cm"># ← increment counter on click</span>
-<span class="label">CLICK COUNTER</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 4</div>
-  <strong>Q: "Add two lines of code to count mouse clicks."</strong><br>
-  Line 1 (before the loop): <code class="inline-code">k = 0</code><br>
-  Line 2 (inside MOUSEBUTTONUP): <code class="inline-code">k += 1</code><br>
-  Variable name doesn't matter (k, count, score, clicks — all accepted).
-</div>
-
-<h3>Display the counter on screen</h3>
-<pre><span class="cm"># Combine text rendering + counter</span>
-font = pygame.font.Font(<span class="bool">None</span>, <span class="num">36</span>)
-text = font.render(<span class="str">"Score: "</span> + str(k), <span class="bool">True</span>, (<span class="num">255</span>, <span class="num">255</span>, <span class="num">255</span>))
-screen.blit(text, (<span class="num">10</span>, <span class="num">10</span>))
-<span class="label">DISPLAY SCORE</span></pre>
-
-<h3>Mouse Events Reference</h3>
-<table>
-  <tr><th>Event Type</th><th>When it fires</th></tr>
-  <tr><td><code>pygame.MOUSEBUTTONUP</code></td><td>When mouse button is released</td></tr>
-  <tr><td><code>pygame.MOUSEBUTTONDOWN</code></td><td>When mouse button is pressed</td></tr>
-  <tr><td><code>pygame.MOUSEMOTION</code></td><td>When mouse moves</td></tr>
-  <tr><td><code>pygame.mouse.get_pos()</code></td><td>Returns current (x, y) of cursor</td></tr>
-</table>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 5: IMAGES -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="images" class="section-link">
-<h2><span class="num">05</span> Loading Images as Game Characters <span class="marks">~3 marks</span></h2>
-
-<p>Instead of drawing shapes, you can load image files (.png, .jpeg) as game characters.</p>
-
-<pre><span class="kw">import</span> <span class="fn">os</span>                                      <span class="cm"># ← Q5(b): you need the os library!</span>
-<span class="kw">import</span> <span class="fn">pygame</span>
-
-<span class="cm"># Build the full file path</span>
-fullname = os.path.join(<span class="str">'fox.jpeg'</span>)            <span class="cm"># ← os.path.join</span>
-
-<span class="cm"># Load the image into a Surface</span>
-picture = pygame.image.load(fullname)           <span class="cm"># ← pygame.image.load</span>
-
-<span class="cm"># Draw the image on screen at position (x, y)</span>
-screen.blit(picture, (<span class="num">100</span>, <span class="num">100</span>))
-<span class="label">LOAD IMAGE</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 5(a)</div>
-  <strong>Q: "Complete the code to load image 'fox.jpeg'."</strong><br>
-  <code>fullname = os.<strong>path</strong>.join('fox.jpeg')</code><br>
-  <code>picture = pygame.image.<strong>load</strong>(fullname)</code>
-</div>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 5(b)</div>
-  <strong>Q: "Specify the library to be imported."</strong><br>
-  <strong>A:</strong> <code class="inline-code">os</code>
-</div>
-
-<h3>More about loading images</h3>
-<pre><span class="cm"># Load with transparency (for PNG files with alpha channel)</span>
-picture = pygame.image.load(<span class="str">'character.png'</span>).convert_alpha()
-
-<span class="cm"># Scale the image</span>
-picture = pygame.transform.scale(picture, (<span class="num">64</span>, <span class="num">64</span>))
-
-<span class="cm"># Rotate the image</span>
-picture = pygame.transform.rotate(picture, <span class="num">45</span>)  <span class="cm"># 45 degrees</span>
-<span class="label">IMAGE OPERATIONS</span></pre>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 6: SURFACES & RECTS -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="rects" class="section-link">
-<h2><span class="num">06</span> Surfaces, Rects &amp; Parameters <span class="marks">~2 marks</span></h2>
-
-<p>A <strong>Surface</strong> is any image/drawable area. A <strong>Rect</strong> (rectangle) stores its position and size: x, y, width, height.</p>
-
-<pre>screen = pygame.display.set_mode((<span class="num">400</span>, <span class="num">400</span>))
-screen2 = pygame.Surface((<span class="num">200</span>, <span class="num">200</span>))           <span class="cm"># create a 200x200 surface</span>
-
-<span class="cm"># get_rect() returns a Rect with (x, y, width, height)</span>
-p = screen2.get_rect()                          <span class="cm"># ← EXAM Q6: get_rect()</span>
-
-<span class="cm"># p.x = 0, p.y = 0, p.width = 200, p.height = 200</span>
-
-<span class="cm"># Draw rectangle with those parameters</span>
-pygame.draw.rect(screen, (<span class="num">255</span>, <span class="num">0</span>, <span class="num">0</span>), (p.x, p.y, p.width, p.height), <span class="num">2</span>)
-<span class="cm">#                                       ↑  can also use (p[0], p[1], p[2], p[3])</span>
-<span class="label">RECTS</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 6</div>
-  <strong>Q: "Complete the code to get parameters of screen2 and draw a rectangle."</strong><br>
-  <code>p = screen2.<strong>get_rect()</strong></code><br>
-  <code>pygame.draw.rect(screen, (255, 0, 0), (<strong>p.x, p.y, p.width, p.height</strong>), 2)</code>
-</div>
-
-<h3>Rect Properties — Quick Reference</h3>
-<div class="ref-grid">
-  <div class="ref-item">
-    <div class="ref-label">POSITION</div>
-    <code>rect.x</code>, <code>rect.y</code><br>
-    <code>rect.top</code>, <code>rect.bottom</code><br>
-    <code>rect.left</code>, <code>rect.right</code><br>
-    <code>rect.center</code>, <code>rect.centerx</code>, <code>rect.centery</code>
+<details class="reveal">
+  <summary>Test Yourself: W key moves up, A moves left, S moves down, D moves right. Write it.</summary>
+  <div class="rb">
+    <pre>keys = pygame.key.get_pressed()
+<span class="k">if</span> keys[pygame.K_a]:
+    x -= <span class="nu">5</span>     <span class="c"># left = x decreases</span>
+<span class="k">elif</span> keys[pygame.K_d]:
+    x += <span class="nu">5</span>     <span class="c"># right = x increases</span>
+<span class="k">elif</span> keys[pygame.K_w]:
+    y -= <span class="nu">5</span>     <span class="c"># up = y DECREASES (screen coords!)</span>
+<span class="k">elif</span> keys[pygame.K_s]:
+    y += <span class="nu">5</span>     <span class="c"># down = y INCREASES</span></pre>
+    The key is always: which direction? Then refer to the coordinate system to decide +/−.
   </div>
-  <div class="ref-item">
-    <div class="ref-label">SIZE</div>
-    <code>rect.width</code>, <code>rect.height</code><br>
-    <code>rect.size</code> → (w, h)<br>
-    <code>rect.w</code>, <code>rect.h</code> (shortcuts)
+</details>
+</section>
+
+<!-- ═══════════════════ TEXT ═══════════════════ -->
+<section id="text" class="scrollfix">
+<h2><span class="n">03</span> Displaying Text on Screen</h2>
+<p class="sub">PyGame can't just print() text. You have to "draw" it as an image.</p>
+
+<div class="analogy">Think of it like a rubber stamp. First you pick a stamp (choose a font + size). Then you press it on paper with ink (render the text in a color). Then you stick that paper onto your poster (blit onto screen). Three steps, always.</div>
+
+<div class="step"><div class="step-n">1</div><div class="step-body">
+  <strong>Pick a font + size</strong> — what font and how big?
+  <pre>font = pygame.font.Font(<span class="b">None</span>, <span class="nu">36</span>)
+<span class="c">#                       ↑      ↑</span>
+<span class="c">#             which font?   how big?</span>
+<span class="c">#             None = "use the default, I don't care"</span>
+<span class="c">#             could also be "arial.ttf" or any .ttf file</span></pre>
+</div></div>
+
+<div class="step"><div class="step-n">2</div><div class="step-body">
+  <strong>Stamp text into a mini-image</strong> — called "rendering"
+  <pre>text_img = font.render(<span class="s">"Hello"</span>, <span class="b">True</span>, (<span class="nu">255</span>, <span class="nu">255</span>, <span class="nu">255</span>))
+<span class="c">#                        ↑       ↑          ↑</span>
+<span class="c">#                 what text?  smooth edges?  what color?</span>
+<span class="c">#                             (always True)  (R, G, B)</span></pre>
+</div></div>
+
+<div class="step"><div class="step-n">3</div><div class="step-body">
+  <strong>Paste it on screen</strong>
+  <pre>screen.blit(text_img, (<span class="nu">50</span>, <span class="nu">50</span>))   <span class="c"># at position (x, y)</span></pre>
+</div></div>
+
+<div class="card concept">
+  <div class="cl">💡 Why None?</div>
+  <code class="ic">None</code> (without quotes!) means "use the default system font." It's a Python keyword meaning "nothing" — you're saying "I don't want to specify a font file, just give me the default." If you write <code>"None"</code> with quotes, that's a string and it'll crash.
+</div>
+
+<div class="card pattern">
+  <div class="cl">🔧 The Pattern</div>
+  <pre>font = pygame.font.Font(which_font, size)
+text_surface = font.render("your text", True, (R, G, B))
+screen.blit(text_surface, (x, y))</pre>
+  Three functions chained: <strong>Font → render → blit</strong>. That's always how text works.
+</div>
+
+<details class="reveal">
+  <summary>Test Yourself: Display "GAME OVER" in size 48, red color, default font.</summary>
+  <div class="rb">
+    <pre>font = pygame.font.Font(<span class="b">None</span>, <span class="nu">48</span>)
+text = font.render(<span class="s">"GAME OVER"</span>, <span class="b">True</span>, (<span class="nu">255</span>, <span class="nu">0</span>, <span class="nu">0</span>))
+screen.blit(text, (<span class="nu">100</span>, <span class="nu">200</span>))</pre>
+  </div>
+</details>
+</section>
+
+<!-- ═══════════════════ EVENTS & COUNTERS ═══════════════════ -->
+<section id="events" class="scrollfix">
+<h2><span class="n">04</span> Events &amp; Counters — Counting Clicks, Points, Anything</h2>
+<p class="sub">An "event" is something that just happened: a click, a key press, closing the window.</p>
+
+<div class="analogy">Events are like a mailbox. Every frame, you open it and check all the letters. Each letter says what happened: "mouse was clicked", "W key was pressed", "user clicked X to close." You read each one and decide how to react.</div>
+
+<h3>How the event loop works</h3>
+<pre><span class="k">for</span> event <span class="k">in</span> pygame.event.get():       <span class="c"># open mailbox, read every letter</span>
+    <span class="k">if</span> event.type == pygame.QUIT:       <span class="c"># letter says "close window"</span>
+        running = <span class="b">False</span>
+
+    <span class="k">if</span> event.type == pygame.KEYDOWN:    <span class="c"># letter says "a key was pressed"</span>
+        print(event.key)                <span class="c"># which key?</span>
+
+    <span class="k">if</span> event.type == pygame.MOUSEBUTTONUP:  <span class="c"># mouse button released</span>
+        print(<span class="s">"click!"</span>)
+<span class="t">event loop</span></pre>
+
+<h3>The Counter Pattern — works for ANYTHING</h3>
+
+<div class="card concept">
+  <div class="cl">💡 Why this matters</div>
+  Counting clicks, scores, lives, collisions — they all use the exact same pattern. Learn this once and you can count anything.
+</div>
+
+<p>Two pieces you always need:</p>
+
+<pre><span class="c"># PIECE 1: Create the counter BEFORE the while loop</span>
+score = <span class="nu">0</span>
+
+<span class="k">while</span> running:
+    <span class="c"># ... game loop stuff ...</span>
+
+    <span class="c"># PIECE 2: When the thing happens, add to counter</span>
+    <span class="k">if</span> something_happened:
+        score += <span class="nu">1</span>
+<span class="t">counter pattern</span></pre>
+
+<div class="card warning">
+  <div class="cl">⚠️ Classic Bug</div>
+  If you put <code class="ic">score = 0</code> <strong>inside</strong> the while loop, it resets to 0 every frame (60 times per second). Your counter never goes above 1. Always initialize counters <strong>before/outside</strong> the loop.
+</div>
+
+<h3>Example: counting mouse clicks</h3>
+<pre>clicks = <span class="nu">0</span>                              <span class="c"># ① BEFORE the loop</span>
+running = <span class="b">True</span>
+<span class="k">while</span> running:
+    screen.fill((<span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>))
+    <span class="k">for</span> event <span class="k">in</span> pygame.event.get():
+        <span class="k">if</span> event.type == pygame.QUIT:
+            running = <span class="b">False</span>
+        <span class="k">if</span> event.type == pygame.MOUSEBUTTONUP:
+            clicks += <span class="nu">1</span>                 <span class="c"># ② WHEN it happens</span>
+<span class="t">click counter</span></pre>
+
+<h3>Common event types</h3>
+<table>
+  <tr><th>Event</th><th>When does it fire?</th></tr>
+  <tr><td><code>pygame.QUIT</code></td><td>User clicks X to close the window</td></tr>
+  <tr><td><code>pygame.KEYDOWN</code></td><td>A key was just pressed</td></tr>
+  <tr><td><code>pygame.KEYUP</code></td><td>A key was released</td></tr>
+  <tr><td><code>pygame.MOUSEBUTTONDOWN</code></td><td>Mouse button pressed</td></tr>
+  <tr><td><code>pygame.MOUSEBUTTONUP</code></td><td>Mouse button released</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════ IMAGES ═══════════════════ -->
+<section id="images" class="scrollfix">
+<h2><span class="n">05</span> Loading Images — Real Game Characters</h2>
+<p class="sub">Use actual image files instead of drawing circles and rectangles.</p>
+
+<p>The process has 3 steps. Each step uses a different function:</p>
+
+<div class="step"><div class="step-n">1</div><div class="step-body">
+  <strong>Build the file path</strong> — tell Python where the image file is.
+  <pre><span class="k">import</span> <span class="f">os</span>                          <span class="c"># need this library!</span>
+fullname = os.path.join(<span class="s">'character.png'</span>)</pre>
+</div></div>
+
+<div class="step"><div class="step-n">2</div><div class="step-body">
+  <strong>Load the image</strong> — turns the file into a Surface (a pygame image).
+  <pre>picture = pygame.image.load(fullname)</pre>
+</div></div>
+
+<div class="step"><div class="step-n">3</div><div class="step-body">
+  <strong>Draw it</strong> — blit (paste) it onto the screen.
+  <pre>screen.blit(picture, (x, y))</pre>
+</div></div>
+
+<div class="card concept">
+  <div class="cl">💡 Why os.path.join()?</div>
+  Windows uses backslashes in paths (<code>images\fox.png</code>), Mac/Linux uses forward slashes (<code>images/fox.png</code>). <code class="ic">os.path.join()</code> automatically picks the right one for whatever system you're on. That's why you <code class="ic">import os</code> — it's a standard Python library for file/path operations. Even for a simple filename without folders, the exam expects you to use it.
+</div>
+
+<div class="card pattern">
+  <div class="cl">🔧 The Image Loading Chain</div>
+  <code class="ic">import os</code> → <code class="ic">os.path.join('file.png')</code> → <code class="ic">pygame.image.load(path)</code> → <code class="ic">screen.blit(image, (x, y))</code><br><br>
+  Three functions chained: <strong>path.join → image.load → blit</strong>. Always this order.
+</div>
+
+<details class="reveal">
+  <summary>Test Yourself: Load "enemy.png" and draw it at position (300, 200).</summary>
+  <div class="rb">
+    <pre><span class="k">import</span> <span class="f">os</span>
+fullname = os.path.join(<span class="s">'enemy.png'</span>)
+enemy = pygame.image.load(fullname)
+screen.blit(enemy, (<span class="nu">300</span>, <span class="nu">200</span>))</pre>
+  </div>
+</details>
+</section>
+
+<!-- ═══════════════════ SURFACES & RECTS ═══════════════════ -->
+<section id="surfaces" class="scrollfix">
+<h2><span class="n">06</span> Surfaces &amp; Rects — The Building Blocks</h2>
+<p class="sub">Two concepts that come up everywhere. Understand them and everything else clicks into place.</p>
+
+<h3>What is a Surface?</h3>
+<p>A <strong>Surface</strong> is just an image — a rectangle of pixels. Your game window is a Surface. A loaded PNG is a Surface. Rendered text is a Surface. Everything you see is a Surface pasted onto the main Surface.</p>
+
+<h3>What is a Rect?</h3>
+<p>A <strong>Rect</strong> is just 4 numbers packed together: <code class="ic">x, y, width, height</code>. It describes where something is and how big it is.</p>
+
+<div class="diagram">  A Rect is just a box with 4 properties:
+
+     <em>(x, y)</em>
+       ┌──────────────┐
+       │              │ <em>height</em>
+       │   Surface    │
+       │              │
+       └──────────────┘
+            <em>width</em></div>
+
+<h3>get_rect() — getting a surface's box</h3>
+<pre><span class="c"># Any surface can give you its Rect:</span>
+my_surface = pygame.Surface((<span class="nu">200</span>, <span class="nu">200</span>))   <span class="c"># a 200x200 canvas</span>
+r = my_surface.get_rect()                  <span class="c"># get its bounding box</span>
+
+<span class="c"># Now r contains:</span>
+<span class="c"># r.x = 0,  r.y = 0    (default position)</span>
+<span class="c"># r.width = 200,  r.height = 200</span>
+
+<span class="c"># You can access them as properties OR as indices:</span>
+<span class="c"># r.x    == r[0]</span>
+<span class="c"># r.y    == r[1]</span>
+<span class="c"># r.width  == r[2]</span>
+<span class="c"># r.height == r[3]</span>
+<span class="t">get_rect</span></pre>
+
+<h3>Why is this useful?</h3>
+<p>You can pass Rect values to drawing functions:</p>
+<pre><span class="c"># Draw a red outline using the surface's dimensions</span>
+r = some_surface.get_rect()
+pygame.draw.rect(screen, (<span class="nu">255</span>,<span class="nu">0</span>,<span class="nu">0</span>), (r.x, r.y, r.width, r.height), <span class="nu">2</span>)
+<span class="c">#                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+<span class="c">#              these 4 values define the rectangle to draw</span>
+<span class="t">draw with rect values</span></pre>
+
+<h3>Drawing shapes</h3>
+<p>The pattern is always: <code class="ic">pygame.draw.SHAPE(where, color, geometry, ...)</code></p>
+<pre><span class="c"># RECTANGLE: (surface, color, (x, y, width, height), line_width)</span>
+pygame.draw.rect(screen, (<span class="nu">255</span>,<span class="nu">0</span>,<span class="nu">0</span>), (<span class="nu">50</span>, <span class="nu">50</span>, <span class="nu">100</span>, <span class="nu">80</span>), <span class="nu">2</span>)
+<span class="c"># line_width = 0 → filled, > 0 → outline only</span>
+
+<span class="c"># CIRCLE: (surface, color, (center_x, center_y), radius)</span>
+pygame.draw.circle(screen, (<span class="nu">0</span>,<span class="nu">255</span>,<span class="nu">0</span>), (<span class="nu">150</span>, <span class="nu">180</span>), <span class="nu">40</span>)
+
+<span class="c"># LINE: (surface, color, start_point, end_point, width)</span>
+pygame.draw.line(screen, (<span class="nu">255</span>,<span class="nu">255</span>,<span class="nu">255</span>), (<span class="nu">0</span>,<span class="nu">0</span>), (<span class="nu">100</span>,<span class="nu">100</span>), <span class="nu">2</span>)
+<span class="t">drawing shapes</span></pre>
+</section>
+
+<!-- ═══════════════════ MOVEMENT ═══════════════════ -->
+<section id="movement" class="scrollfix">
+<h2><span class="n">07</span> Reading Movement Code — What Direction Is This Going?</h2>
+<p class="sub">The exam shows you code and asks "what does this do?" Here's how to read it every time.</p>
+
+<div class="card concept">
+  <div class="cl">💡 The One Skill You Need</div>
+  When you see code that changes x and y, just ask:<br><br>
+  Is x changing? → <code class="ic">x -= k</code> = LEFT, <code class="ic">x += k</code> = RIGHT<br>
+  Is y changing? → <code class="ic">y -= k</code> = UP, <code class="ic">y += k</code> = DOWN<br><br>
+  If BOTH change at once → diagonal. Combine the two directions.
+</div>
+
+<h3>Example: what does this code do?</h3>
+<pre><span class="k">if</span> keys[pygame.K_s]:
+    x0 -= <span class="nu">3</span>            <span class="c"># x decreasing → LEFT</span>
+    y0 -= <span class="nu">3</span>            <span class="c"># y decreasing → UP</span>
+<span class="c"># Combined: LEFT + UP = diagonal toward top-left corner</span>
+
+<span class="k">elif</span> keys[pygame.K_d]:
+    x0 += <span class="nu">3</span>            <span class="c"># x increasing → RIGHT</span>
+    y0 += <span class="nu">3</span>            <span class="c"># y increasing → DOWN</span>
+<span class="c"># Combined: RIGHT + DOWN = diagonal toward bottom-right corner</span>
+<span class="t">reading direction</span></pre>
+
+<div class="diagram">  <em>Diagonal movement:</em>
+
+  K_s pressed:              K_d pressed:
+  x -= 3, y -= 3           x += 3, y += 3
+
+       <strong>↖</strong>  top-left              bottom-right  <strong>↘</strong></div>
+
+<h3>blit() — pasting an image at a position</h3>
+<pre>screen.blit(chudo, (x0, y0))
+<span class="c">#   ↑        ↑        ↑</span>
+<span class="c">#  WHERE    WHAT    POSITION</span>
+<span class="c"># (screen)  (image)  (where on screen)</span>
+<span class="t">blit explained</span></pre>
+
+<p><code class="ic">blit</code> = "paste this image here." It draws any Surface (images, text, anything) onto another Surface at a position.</p>
+
+<div class="card pattern">
+  <div class="cl">🔧 How to Answer "Comment the Purpose of Lines X-Y"</div>
+  The exam wants 3 things:<br><br>
+  ① <strong>What triggers it</strong> — "When the [key name] key is pressed..."<br>
+  ② <strong>What happens</strong> — "the object moves [direction]..."<br>
+  ③ <strong>How</strong> — "because x changes by [amount] and y changes by [amount]"<br><br>
+  For blit lines: "Draws the [image name] at position (x, y) on the screen."
+</div>
+
+<details class="reveal">
+  <summary>Test Yourself: What direction does this move? x += 2, y -= 5</summary>
+  <div class="rb">
+    <p>x increases → <strong>right</strong>. y decreases → <strong>up</strong>. Combined: <strong>diagonally up-right</strong>.</p>
+    <p>Bonus: it moves faster vertically (5) than horizontally (2), so mostly upward with a slight rightward drift.</p>
+  </div>
+</details>
+</section>
+
+<!-- ═══════════════════ MATH COLLISIONS ═══════════════════ -->
+<section id="mathcol" class="scrollfix">
+<h2><span class="n">08</span> Collision Detection with Math</h2>
+<p class="sub">Checking if things overlap using formulas. Two types: point-in-circle and rectangle intersection.</p>
+
+<h3>Type 1: Is a point inside a circle?</h3>
+
+<div class="analogy">Imagine a circle is a puddle. You want to know if your foot (a point) is in it. Measure the distance from your foot to the center. If the distance is less than the radius, you're in the puddle.</div>
+
+<div class="diagram">          ┌───── <em>radius = R</em> ─────┐
+          │                       │
+          │    <strong>center (cx, cy)</strong>   │
+          │         ·             │
+          │       ╱               │
+          │     ╱  distance       │
+          │   ╱                   │
+          │ <u>• point (x0, y0)</u>     │
+          │                       │
+          └───────────────────────┘
+
+  If <em>distance ≤ R</em> → point is INSIDE</div>
+
+<p>The math (Pythagorean theorem):</p>
+
+<pre><span class="c"># distance² = (cx - x0)² + (cy - y0)²</span>
+<span class="c"># Inside if distance² ≤ radius²</span>
+<span class="c"># (we compare squares to avoid slow square root)</span>
+
+(cx - x0)**<span class="nu">2</span> + (cy - y0)**<span class="nu">2</span> <= R**<span class="nu">2</span>
+<span class="t">point in circle formula</span></pre>
+
+<div class="card concept">
+  <div class="cl">💡 How to use this on the exam</div>
+  They'll give you: <code class="ic">pygame.draw.circle(screen, color, (150, 180), 40)</code><br>
+  That means: center = (150, 180), radius = 40.<br><br>
+  To check if (x0, y0) is inside, just plug in:<br>
+  <code class="ic">(150 - x0)**2 + (180 - y0)**2 <= 40**2</code><br><br>
+  Read the numbers from the draw.circle call, plug them into the formula. Done.
+</div>
+
+<details class="reveal">
+  <summary>Test Yourself: Is (100, 100) inside a circle at (120, 130) with radius 50?</summary>
+  <div class="rb">
+    <pre>(120 - 100)**2 + (130 - 100)**2 &lt;= 50**2
+20**2 + 30**2 &lt;= 2500
+400 + 900 &lt;= 2500
+1300 &lt;= 2500   →   <span class="c">TRUE! The point IS inside.</span></pre>
+  </div>
+</details>
+
+<h3>Type 2: Do two rectangles overlap?</h3>
+
+<div class="analogy">Two boxes on a table. Do they touch? Simplest check: is any corner of box 2 inside box 1? If yes → overlap.</div>
+
+<div class="diagram">  Rectangle 1: top-left <em>(x0,y0)</em>, bottom-right <em>(x1,y1)</em>
+  Rectangle 2: top-left <em>(x2,y2)</em>, bottom-right <em>(x3,y3)</em>
+
+       <em>(x0,y0)</em>┌────────────┐
+              │  Rect 1    │
+              │       <em>(x2,y2)</em>┌──────────┐
+              │        │<u>OVERLAP</u>  │         │
+              └────────┼─────────<em>(x1,y1)</em>  │
+                       │   Rect 2         │
+                       └──────────────────<em>(x3,y3)</em></div>
+
+<div class="card concept">
+  <div class="cl">💡 How to think about it</div>
+  A point (px, py) is inside a rectangle if:<br><br>
+  <code class="ic">left_edge ≤ px ≤ right_edge</code> — it's between left and right<br>
+  <strong>AND</strong><br>
+  <code class="ic">top_edge ≤ py ≤ bottom_edge</code> — it's between top and bottom<br><br>
+  So: <code class="ic">x0 ≤ px ≤ x1 and y0 ≤ py ≤ y1</code><br><br>
+  Check this for each corner of rectangle 2. If ANY corner passes, they overlap.
+</div>
+
+<pre><span class="c"># Check if top-left corner of rect2 is inside rect1</span>
+<span class="k">if</span> x0 <= x2 <= x1 <span class="k">and</span> y0 <= y2 <= y1:
+    print(<span class="s">"overlap!"</span>)
+<span class="c"># OR check if bottom-right corner of rect2 is inside rect1</span>
+<span class="k">elif</span> x0 <= x3 <= x1 <span class="k">and</span> y0 <= y3 <= y1:
+    print(<span class="s">"overlap!"</span>)
+<span class="t">rectangle intersection</span></pre>
+
+<details class="reveal">
+  <summary>Test Yourself: Rect1 (10,10)→(100,100). Rect2 (80,80)→(150,150). Overlap?</summary>
+  <div class="rb">
+    <p>Check: is (80, 80) inside rect1?</p>
+    <pre>10 &lt;= 80 &lt;= 100  →  True
+10 &lt;= 80 &lt;= 100  →  True
+Both true → <span class="c">YES, they overlap!</span></pre>
+  </div>
+</details>
+</section>
+
+<!-- ═══════════════════ SPRITE COLLISIONS ═══════════════════ -->
+<section id="spritecol" class="scrollfix">
+<h2><span class="n">09</span> PyGame's Built-in Collision Functions</h2>
+<p class="sub">Instead of doing math yourself, PyGame has pre-built collision checkers. You need to know what each one does.</p>
+
+<p>There are different <strong>strategies</strong> for checking overlap. Each has tradeoffs:</p>
+
+<div class="grid2">
+  <div class="g">
+    <div class="gl" style="color:var(--teal)">RECT-BASED (fast, imprecise)</div>
+    <p style="margin:0;font-size:.9rem">Draws invisible rectangles around sprites. Checks if boxes overlap. Fast but counts empty corners as part of the shape.</p>
+    <div class="diagram" style="padding:8px;font-size:11px;margin:6px 0 0">┌──────┐
+│ ╱╲   │ ← empty corners
+│╱  ╲  │   count as hits
+│╲  ╱  │
+└──────┘</div>
+  </div>
+  <div class="g">
+    <div class="gl" style="color:var(--pink)">MASK-BASED (slow, precise)</div>
+    <p style="margin:0;font-size:.9rem">Checks actual visible pixels. Ignores transparent areas. Pixel-perfect but slower. Great for weird shapes.</p>
+    <div class="diagram" style="padding:8px;font-size:11px;margin:6px 0 0">   ╱╲
+  ╱  ╲   ← only visible
+  ╲  ╱     pixels count
+   ╲╱</div>
+  </div>
+  <div class="g">
+    <div class="gl" style="color:var(--blue)">CIRCLE-BASED</div>
+    <p style="margin:0;font-size:.9rem">Uses circular boundaries. Checks if distance between centers &lt; sum of radii. Good for round objects (balls, coins).</p>
+  </div>
+  <div class="g">
+    <div class="gl" style="color:var(--yellow)">POINT-BASED</div>
+    <p style="margin:0;font-size:.9rem">Checks if one single point falls inside a rectangle. Used for "did the user click on this button?" type checks.</p>
   </div>
 </div>
 
-<h3>Drawing Shapes Reference</h3>
-<pre><span class="cm"># Rectangle: (surface, color, (x, y, width, height), line_width)</span>
-pygame.draw.rect(screen, (<span class="num">255</span>, <span class="num">0</span>, <span class="num">0</span>), (<span class="num">50</span>, <span class="num">50</span>, <span class="num">100</span>, <span class="num">80</span>), <span class="num">2</span>)
+<h3>The 4 functions to know</h3>
 
-<span class="cm"># Circle: (surface, color, (cx, cy), radius)</span>
-pygame.draw.circle(screen, (<span class="num">0</span>, <span class="num">255</span>, <span class="num">0</span>), (<span class="num">150</span>, <span class="num">180</span>), <span class="num">40</span>)
-
-<span class="cm"># Line: (surface, color, start_pos, end_pos, width)</span>
-pygame.draw.line(screen, (<span class="num">255</span>, <span class="num">255</span>, <span class="num">255</span>), (<span class="num">0</span>, <span class="num">0</span>), (<span class="num">100</span>, <span class="num">100</span>), <span class="num">2</span>)
-<span class="label">SHAPES</span></pre>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 7: MOVEMENT -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="movement" class="section-link">
-<h2><span class="num">07</span> Movement of Graphic Objects <span class="marks">~7 marks</span></h2>
-
-<p>This is a big topic! The exam gives you a code snippet and asks you to explain what each section does.</p>
-
-<h3>The Exam Code (Question 7)</h3>
-<pre><span class="num">14</span>  fullname = os.path.join(<span class="str">'chudo.png'</span>)
-<span class="num">15</span>  chudo = pygame.image.load(fullname)
-<span class="num">16</span>  running = <span class="bool">True</span>
-<span class="num">17</span>  <span class="kw">while</span> running:
-<span class="num">18</span>      <span class="kw">for</span> event <span class="kw">in</span> pygame.event.get():
-<span class="num">19</span>          <span class="kw">if</span> event.type == pygame.QUIT:
-<span class="num">20</span>              running = <span class="bool">False</span>
-<span class="num">21</span>      keys = pygame.key.get_pressed()
-<span class="num">22</span>      <span class="kw">if</span> keys[pygame.K_s]:              <span class="cm"># ← lines 22-24</span>
-<span class="num">23</span>          x0 -= <span class="num">3</span>
-<span class="num">24</span>          y0 -= <span class="num">3</span>
-<span class="num">25</span>      <span class="kw">elif</span> keys[pygame.K_d]:            <span class="cm"># ← lines 25-27</span>
-<span class="num">26</span>          x0 += <span class="num">3</span>
-<span class="num">27</span>          y0 += <span class="num">3</span>
-<span class="num">28</span>          screen.blit(chudo, (x0, y0))    <span class="cm"># ← line 28</span>
-<span class="num">29</span>      clock.tick(FPS)
-<span class="num">30</span>      pygame.display.flip()
-<span class="num">31</span>  pygame.quit()
-<span class="label">EXAM CODE — Q7</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 7(a) — Lines 22-24</div>
-  <strong>Q: "Comment the purpose of lines 22-24."</strong><br>
-  <strong>A:</strong> When the <strong>'S' key</strong> is pressed, the object moves <strong>diagonally up-left</strong> — x0 decreases by 3 (left) and y0 decreases by 3 (up). This moves the character toward the top-left corner.
+<div class="card think">
+  <div class="cl">🧠 The Trick: Read the Function Name</div>
+  PyGame names its functions literally. The name tells you what it does:<br><br>
+  <code class="ic">collide<strong>point</strong></code> → involves a <strong>point</strong><br>
+  <code class="ic">collide<strong>rect</strong></code> → uses <strong>rectangles</strong><br>
+  <code class="ic">collide_<strong>mask</strong></code> → uses <strong>masks</strong> (pixel maps)<br>
+  <code class="ic">sprite<strong>collideany</strong></code> → checks against <strong>any</strong> sprite in a group<br><br>
+  If the exam gives you a matching question, just look for the keyword in each description and match it to the function with the same word in its name.
 </div>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 7(b) — Lines 25-27</div>
-  <strong>Q: "Comment the purpose of lines 25-27."</strong><br>
-  <strong>A:</strong> When the <strong>'D' key</strong> is pressed, the object moves <strong>diagonally down-right</strong> — x0 increases by 3 (right) and y0 increases by 3 (down). This moves the character toward the bottom-right corner.
-</div>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 7(c) — Line 28</div>
-  <strong>Q: "Comment the purpose of line 28."</strong><br>
-  <strong>A:</strong> This draws (blits) the loaded image <code>chudo</code> onto the screen at the current position <code>(x0, y0)</code>.
-</div>
-
-<h3>Understanding blit()</h3>
-<pre><span class="cm"># blit = "block image transfer"</span>
-<span class="cm"># It draws one surface onto another at a given position</span>
-
-screen.blit(image, (x, y))
-<span class="cm">#   ↑        ↑       ↑</span>
-<span class="cm"># target  source   position on target</span>
-<span class="label">BLIT</span></pre>
-
-<div class="card tip">
-  <div class="card-title">💡 Movement Direction Summary</div>
-  <table>
-    <tr><th>Code</th><th>Direction</th><th>Why</th></tr>
-    <tr><td><code>x -= k</code></td><td>← Left</td><td>x gets smaller</td></tr>
-    <tr><td><code>x += k</code></td><td>→ Right</td><td>x gets bigger</td></tr>
-    <tr><td><code>y -= k</code></td><td>↑ Up</td><td>y gets smaller (top = 0!)</td></tr>
-    <tr><td><code>y += k</code></td><td>↓ Down</td><td>y gets bigger</td></tr>
-    <tr><td><code>x -= k, y -= k</code></td><td>↖ Up-Left</td><td>diagonal</td></tr>
-    <tr><td><code>x += k, y += k</code></td><td>↘ Down-Right</td><td>diagonal</td></tr>
-  </table>
-</div>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 8: COLLISION DETECTION -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="collision" class="section-link">
-<h2><span class="num">08</span> Collision Detection <span class="marks">~6 marks</span></h2>
-
-<p>Collision detection = checking if objects overlap. The exam tests two types: <strong>point in circle</strong> and <strong>rectangle intersection</strong>.</p>
-
-<h3>Point Inside a Circle (Question 8)</h3>
-<p>Given a circle drawn with:</p>
-<pre>pygame.draw.circle(screen, (<span class="num">0</span>, <span class="num">255</span>, <span class="num">0</span>), (<span class="num">150</span>, <span class="num">180</span>), <span class="num">40</span>)
-<span class="cm">#                                         center      radius</span>
-<span class="cm">#                                       (cx, cy)       R</span>
-<span class="label">CIRCLE</span></pre>
-
-<p>To check if point (x0, y0) is inside this circle, use the <strong>distance formula</strong>:</p>
-
-<pre><span class="cm"># Math: distance² = (cx - x0)² + (cy - y0)²</span>
-<span class="cm"># Point is inside if distance² ≤ R²</span>
-
-(<span class="num">150</span> - x0)**<span class="num">2</span> + (<span class="num">180</span> - y0)**<span class="num">2</span> <= <span class="num">40</span>**<span class="num">2</span>
-<span class="label">POINT IN CIRCLE — EXAM ANSWER</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 8</div>
-  <strong>Q: "Check if point (x0, y0) falls within the circle: pygame.draw.circle(screen, (0, 255, 0), (150, 180), 40)"</strong><br>
-  <strong>A:</strong> <code class="inline-code">(150 - x0)**2 + (180 - y0)**2 &lt;= 40**2</code><br>
-  This is just the Pythagorean theorem / distance formula!
-</div>
-
-<h3>Two Rectangles Intersecting (Question 10)</h3>
-<p>Given two rectangles defined by their top-left and bottom-right corners:</p>
-
-<pre><span class="cm"># Rectangle 1: top-left (x0, y0), bottom-right (x1, y1)</span>
-<span class="cm"># Rectangle 2: top-left (x2, y2), bottom-right (x3, y3)</span>
-<span class="cm">#</span>
-<span class="cm">#   (x0,y0)──────┐</span>
-<span class="cm">#   │  Rect 1     │</span>
-<span class="cm">#   │      (x2,y2)┼──────┐</span>
-<span class="cm">#   └─────────────(x1,y1)│</span>
-<span class="cm">#          │  Rect 2     │</span>
-<span class="cm">#          └─────────────(x3,y3)</span>
-
-<span class="cm"># Check if corner of rect 2 is inside rect 1</span>
-<span class="kw">if</span> (x0 <= x2 <= x1 <span class="kw">and</span> y0 <= y2 <= y1) \
-   <span class="kw">or</span> (x0 <= x3 <= x1 <span class="kw">and</span> y0 <= y3 <= y1):
-    print(<span class="str">"Rectangles intersect!"</span>)
-<span class="label">RECT INTERSECTION — EXAM ANSWER</span></pre>
-
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 10</div>
-  <strong>Q: "Write code to check if two rectangles intersect using coordinates. Comment it."</strong><br>
-  <pre><span class="cm"># Check if top-left corner of rect2 is inside rect1</span>
-<span class="kw">if</span> x0 <= x2 <= x1 <span class="kw">and</span> y0 <= y2 <= y1:
-    print(<span class="str">"Collision"</span>)
-<span class="cm"># OR check if bottom-right corner of rect2 is inside rect1</span>
-<span class="kw">elif</span> x0 <= x3 <= x1 <span class="kw">and</span> y0 <= y3 <= y1:
-    print(<span class="str">"Collision"</span>)</pre>
-  4 marks: 1 for each condition line + 1 for each comment.
-</div>
-
-<div class="card tip">
-  <div class="card-title">💡 Easier Way to Think About It</div>
-  Two rectangles do NOT intersect if one is completely to the left, right, above, or below the other. Otherwise they DO intersect. The exam approach checks if any corner of one rectangle falls inside the other.
-</div>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 9: SPRITE COLLISION FUNCTIONS -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="sprites" class="section-link">
-<h2><span class="num">09</span> Sprite Collision Functions <span class="marks">~4 marks</span></h2>
-
-<p>PyGame has built-in collision functions for sprites. The exam asks you to match each function with its description.</p>
 
 <table>
-  <tr><th>Function</th><th>Description</th><th>Letter→Number</th></tr>
+  <tr><th>Function</th><th>What it checks</th><th>Keyword</th></tr>
   <tr>
     <td><code>pygame.Rect.collidepoint()</code></td>
-    <td>Tests if a <strong>point</strong> is inside a <strong>rectangle</strong></td>
-    <td><strong>A → 5</strong></td>
+    <td>Is a <strong>point</strong> inside a <strong>rectangle</strong>?</td>
+    <td>point</td>
   </tr>
   <tr>
     <td><code>pygame.sprite.colliderect()</code></td>
-    <td>Collision detection between two sprites using <strong>rects</strong></td>
-    <td><strong>B → 6</strong></td>
+    <td>Do two sprites' <strong>rectangles</strong> overlap?</td>
+    <td>rect</td>
   </tr>
   <tr>
     <td><code>pygame.sprite.collide_mask()</code></td>
-    <td>Collision detection between two sprites using <strong>masks</strong> (pixel-perfect)</td>
-    <td><strong>C → 3</strong></td>
+    <td>Do two sprites' actual <strong>pixels</strong> overlap?</td>
+    <td>mask</td>
   </tr>
   <tr>
     <td><code>pygame.sprite.spritecollideany()</code></td>
-    <td>Finds any sprites in a <strong>group</strong> that collide with the given sprite</td>
-    <td><strong>D → 1</strong></td>
+    <td>Does this sprite hit <strong>any sprite</strong> in a group?</td>
+    <td>any (group)</td>
   </tr>
 </table>
 
-<div class="card exam">
-  <div class="card-title">📝 Exam Question 9 — Memorize This!</div>
-  <strong>A – 5</strong> (collidepoint → point inside rect)<br>
-  <strong>B – 6</strong> (colliderect → rect vs rect)<br>
-  <strong>C – 3</strong> (collide_mask → mask-based / pixel-perfect)<br>
-  <strong>D – 1</strong> (spritecollideany → sprite vs group)
-</div>
-
-<h3>What are these collision types?</h3>
-<div class="ref-grid">
-  <div class="ref-item">
-    <div class="ref-label">RECT COLLISION</div>
-    Fastest. Checks if bounding boxes overlap. Not pixel-perfect — a transparent corner counts as part of the rect.
-  </div>
-  <div class="ref-item">
-    <div class="ref-label">MASK COLLISION</div>
-    Pixel-perfect. Only counts actual visible pixels. Slower but more accurate for irregular shapes.
-  </div>
-  <div class="ref-item">
-    <div class="ref-label">CIRCLE COLLISION</div>
-    Uses circular boundaries. Good for round objects. Uses distance formula internally.
-  </div>
-  <div class="ref-item">
-    <div class="ref-label">GROUP COLLISION</div>
-    Checks one sprite against all sprites in a group. Returns the first colliding sprite or a list of all.
-  </div>
-</div>
-
-<h3>All 6 descriptions from the exam (for reference)</h3>
+<h3>Matching exercise descriptions</h3>
+<p>These are the descriptions they might give you. Match by keyword:</p>
 <table>
-  <tr><th>#</th><th>Description</th></tr>
-  <tr><td>1</td><td>Finds any sprites in a group that collide with the given sprite</td></tr>
-  <tr><td>2</td><td>Find sprites in a group that intersect another sprite</td></tr>
-  <tr><td>3</td><td>Collision detection between two sprites, using masks</td></tr>
-  <tr><td>4</td><td>Detect collision between two sprites using circles</td></tr>
-  <tr><td>5</td><td>Test if a point is inside a rectangle</td></tr>
-  <tr><td>6</td><td>Collision detection between two sprites, using rects</td></tr>
+  <tr><th>#</th><th>Description</th><th>Keyword → Function</th></tr>
+  <tr><td>1</td><td>finds any sprites in a group that collide with a sprite</td><td>"any" + "group" → <code>spritecollideany</code></td></tr>
+  <tr><td>2</td><td>find sprites in a group that intersect another sprite</td><td>"group" + "intersect" → <code>spritecollide</code> (returns list)</td></tr>
+  <tr><td>3</td><td>collision between two sprites, using masks</td><td>"masks" → <code>collide_mask</code></td></tr>
+  <tr><td>4</td><td>collision between two sprites using circles</td><td>"circles" → <code>collide_circle</code></td></tr>
+  <tr><td>5</td><td>test if a point is inside a rectangle</td><td>"point" + "rectangle" → <code>collidepoint</code></td></tr>
+  <tr><td>6</td><td>collision between two sprites, using rects</td><td>"rects" → <code>colliderect</code></td></tr>
 </table>
 </section>
 
-<!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 10: EXAM GUIDE -->
-<!-- ═══════════════════════════════════════════ -->
-<section id="exam" class="section-link">
-<h2><span class="num">10</span> Exam Day Cheat Sheet</h2>
+<!-- ═══════════════════ COMPLETE EXAMPLE ═══════════════════ -->
+<section id="together" class="scrollfix">
+<h2><span class="n">10</span> Everything Together — A Complete Mini-Game</h2>
+<p class="sub">See every concept in action. You should be able to understand every line.</p>
 
-<p>Here's a summary of every answer pattern you need to know, organized by question number.</p>
+<pre><span class="k">import</span> <span class="f">pygame</span>
+<span class="k">import</span> <span class="f">os</span>
 
-<div class="card" style="border-left: 3px solid var(--accent);">
-  <div class="card-title" style="color: var(--accent);">Complete Answer Key — Typical Exam</div>
-  <table>
-    <tr><th>Q#</th><th>Topic</th><th>Answer Pattern</th><th>Marks</th></tr>
-    <tr>
-      <td>1</td><td>Keyboard method</td>
-      <td><code>get_pressed()</code></td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>2</td><td>Arrow key movement</td>
-      <td>4× <code>if/elif keys[pygame.K_XXX]: coord ±= k</code></td>
-      <td>4</td>
-    </tr>
-    <tr>
-      <td>3</td><td>Graphic text</td>
-      <td><code>Font(None, 20)</code> + <code>.render("START", ...)</code></td>
-      <td>4</td>
-    </tr>
-    <tr>
-      <td>4</td><td>Click counter</td>
-      <td>Init <code>k = 0</code> + increment <code>k += 1</code></td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>5a</td><td>Load image</td>
-      <td><code>os.path.join</code> + <code>pygame.image.load</code></td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>5b</td><td>Library</td>
-      <td><code>os</code></td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>6</td><td>Rect params</td>
-      <td><code>get_rect()</code> + <code>p.x, p.y, p.width, p.height</code></td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>7a</td><td>Code comment</td>
-      <td>S key → moves up-left (x-=3, y-=3)</td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>7b</td><td>Code comment</td>
-      <td>D key → moves down-right (x+=3, y+=3)</td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>7c</td><td>Code comment</td>
-      <td>Draws image at (x0, y0)</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>8</td><td>Point in circle</td>
-      <td><code>(cx-x0)**2 + (cy-y0)**2 &lt;= R**2</code></td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>9</td><td>Collide matching</td>
-      <td>A-5, B-6, C-3, D-1</td>
-      <td>4</td>
-    </tr>
-    <tr>
-      <td>10</td><td>Rect intersection</td>
-      <td>Check corners with <code>x0&lt;=x2&lt;=x1 and y0&lt;=y2&lt;=y1</code></td>
-      <td>4</td>
-    </tr>
-    <tr>
-      <td colspan="3" style="text-align: right; font-weight: 700;">Total</td>
-      <td><strong>30</strong></td>
-    </tr>
-  </table>
-</div>
-
-<h3>Common Mistakes to Avoid</h3>
-<div class="ref-grid">
-  <div class="ref-item" style="border-color: var(--red);">
-    <div class="ref-label" style="color: var(--red);">❌ WRONG</div>
-    <code>y += 5</code> to move UP<br>
-    <small style="color: var(--text-dim);">y increases downward!</small>
-  </div>
-  <div class="ref-item" style="border-color: var(--green);">
-    <div class="ref-label" style="color: var(--green);">✅ RIGHT</div>
-    <code>y -= 5</code> to move UP<br>
-    <small style="color: var(--text-dim);">y=0 is at the top</small>
-  </div>
-  <div class="ref-item" style="border-color: var(--red);">
-    <div class="ref-label" style="color: var(--red);">❌ WRONG</div>
-    <code>pygame.font.Font("None", 20)</code><br>
-    <small style="color: var(--text-dim);">None as string won't work</small>
-  </div>
-  <div class="ref-item" style="border-color: var(--green);">
-    <div class="ref-label" style="color: var(--green);">✅ RIGHT</div>
-    <code>pygame.font.Font(None, 20)</code><br>
-    <small style="color: var(--text-dim);">None without quotes = default font</small>
-  </div>
-  <div class="ref-item" style="border-color: var(--red);">
-    <div class="ref-label" style="color: var(--red);">❌ WRONG</div>
-    Forgetting <code>k = 0</code> before the loop<br>
-    <small style="color: var(--text-dim);">Counter must be initialized!</small>
-  </div>
-  <div class="ref-item" style="border-color: var(--green);">
-    <div class="ref-label" style="color: var(--green);">✅ RIGHT</div>
-    <code>k = 0</code> outside while loop<br>
-    <small style="color: var(--text-dim);">Then k += 1 inside event check</small>
-  </div>
-</div>
-
-<h3>Must-Know Functions — Quick Reference</h3>
-<pre><span class="cm"># SETUP</span>
 pygame.init()
-screen = pygame.display.set_mode((w, h))
+screen = pygame.display.set_mode((<span class="nu">600</span>, <span class="nu">400</span>))
 clock = pygame.time.Clock()
 
-<span class="cm"># KEYBOARD</span>
-keys = pygame.key.get_pressed()           <span class="cm"># all keys state</span>
-keys[pygame.K_LEFT]                       <span class="cm"># True if held</span>
+<span class="c"># LOAD IMAGE (Section 05)</span>
+fullname = os.path.join(<span class="s">'hero.png'</span>)
+hero = pygame.image.load(fullname)
 
-<span class="cm"># TEXT</span>
-font = pygame.font.Font(None, size)
-text_surface = font.render("text", True, (r,g,b))
+<span class="c"># VARIABLES</span>
+x, y = <span class="nu">300</span>, <span class="nu">200</span>
+speed = <span class="nu">4</span>
+score = <span class="nu">0</span>                                     <span class="c"># COUNTER (Section 04)</span>
 
-<span class="cm"># IMAGES</span>
-img = pygame.image.load(os.path.join('file.png'))
-screen.blit(img, (x, y))
+<span class="c"># TEXT SETUP (Section 03)</span>
+font = pygame.font.Font(<span class="b">None</span>, <span class="nu">32</span>)
 
-<span class="cm"># SURFACES & RECTS</span>
-rect = surface.get_rect()                 <span class="cm"># → Rect(x, y, w, h)</span>
+running = <span class="b">True</span>
+<span class="k">while</span> running:                                  <span class="c"># GAME LOOP (Section 01)</span>
+    <span class="c"># ── EVENTS (Section 04) ──</span>
+    <span class="k">for</span> event <span class="k">in</span> pygame.event.get():
+        <span class="k">if</span> event.type == pygame.QUIT:
+            running = <span class="b">False</span>
+        <span class="k">if</span> event.type == pygame.MOUSEBUTTONUP:
+            score += <span class="nu">1</span>                          <span class="c"># count clicks</span>
 
-<span class="cm"># DRAWING</span>
-pygame.draw.rect(screen, color, (x,y,w,h), width)
-pygame.draw.circle(screen, color, (cx,cy), radius)
+    <span class="c"># ── KEYBOARD MOVEMENT (Section 02) ──</span>
+    keys = pygame.key.get_pressed()
+    <span class="k">if</span> keys[pygame.K_LEFT]:
+        x -= speed
+    <span class="k">elif</span> keys[pygame.K_RIGHT]:
+        x += speed
+    <span class="k">elif</span> keys[pygame.K_UP]:
+        y -= speed                              <span class="c"># up = y MINUS</span>
+    <span class="k">elif</span> keys[pygame.K_DOWN]:
+        y += speed                              <span class="c"># down = y PLUS</span>
 
-<span class="cm"># COLLISION</span>
-(cx-x0)**2 + (cy-y0)**2 <= R**2          <span class="cm"># point in circle</span>
-x0 <= x2 <= x1 and y0 <= y2 <= y1        <span class="cm"># corner in rect</span>
+    <span class="c"># ── COLLISION CHECK (Section 08) ──</span>
+    <span class="k">if</span> (<span class="nu">400</span> - x)**<span class="nu">2</span> + (<span class="nu">250</span> - y)**<span class="nu">2</span> <= <span class="nu">30</span>**<span class="nu">2</span>:
+        score += <span class="nu">10</span>                             <span class="c"># hero touched circle!</span>
 
-<span class="cm"># DISPLAY</span>
-screen.fill((0,0,0))                      <span class="cm"># clear</span>
-pygame.display.flip()                     <span class="cm"># show</span>
-clock.tick(FPS)                           <span class="cm"># limit speed</span>
-<span class="label">FULL CHEAT SHEET</span></pre>
+    <span class="c"># ── DRAW EVERYTHING (Section 06) ──</span>
+    screen.fill((<span class="nu">20</span>, <span class="nu">20</span>, <span class="nu">40</span>))
+    pygame.draw.circle(screen, (<span class="nu">0</span>,<span class="nu">255</span>,<span class="nu">0</span>), (<span class="nu">400</span>,<span class="nu">250</span>), <span class="nu">30</span>)
+    screen.blit(hero, (x, y))                  <span class="c"># draw hero</span>
 
+    <span class="c"># DISPLAY SCORE (Section 03)</span>
+    text = font.render(<span class="s">"Score: "</span> + str(score), <span class="b">True</span>, (<span class="nu">255</span>,<span class="nu">255</span>,<span class="nu">255</span>))
+    screen.blit(text, (<span class="nu">10</span>, <span class="nu">10</span>))
+
+    pygame.display.flip()
+    clock.tick(<span class="nu">60</span>)
+
+pygame.quit()
+<span class="t">everything in one program</span></pre>
+
+<div class="card concept">
+  <div class="cl">💡 See how everything connects?</div>
+  This one program uses <strong>every concept</strong> on this page. Each comment links back to the section that explains it. If you understand this program line by line, you understand the exam.
+</div>
+</section>
+
+<!-- ═══════════════════ QUICK PATTERNS ═══════════════════ -->
+<section id="patterns" class="scrollfix">
+<h2><span class="n">★</span> Quick-Fire Patterns</h2>
+<p class="sub">If your mind goes blank during the exam — these are the patterns to fall back on.</p>
+
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Keyboard state</div>
+  <code class="ic">keys = pygame.key.get_pressed()</code> then <code class="ic">if keys[pygame.K_SOMETHING]:</code>
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Move with keys</div>
+  Left: <code class="ic">x -= speed</code> · Right: <code class="ic">x += speed</code> · Up: <code class="ic">y -= speed</code> · Down: <code class="ic">y += speed</code>
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Display text</div>
+  <code class="ic">Font(None, size)</code> → <code class="ic">.render("text", True, color)</code> → <code class="ic">blit()</code>
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Count something</div>
+  <code class="ic">count = 0</code> before loop → <code class="ic">count += 1</code> when event fires
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Load image</div>
+  <code class="ic">import os</code> → <code class="ic">os.path.join('file')</code> → <code class="ic">pygame.image.load(path)</code>
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Get surface dimensions</div>
+  <code class="ic">rect = surface.get_rect()</code> → <code class="ic">rect.x, rect.y, rect.width, rect.height</code>
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Point inside circle</div>
+  <code class="ic">(cx - x0)**2 + (cy - y0)**2 &lt;= R**2</code> — plug in center and radius from draw.circle()
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Rectangles overlap</div>
+  <code class="ic">x0 &lt;= corner_x &lt;= x1 and y0 &lt;= corner_y &lt;= y1</code> — check each corner of rect 2
+</div>
+<div class="card pattern" style="margin-bottom:8px">
+  <div class="cl">Matching collision functions</div>
+  Read the function name. <strong>collidepoint</strong> = point. <strong>colliderect</strong> = rect. <strong>collide_mask</strong> = mask. <strong>spritecollideany</strong> = any in group.
+</div>
 </section>
 
 </div>
 
 <footer>
-  <p>PyGame Crash Course — Grade 12 Term 3 Exam Prep · Good luck on your SA! 🎮</p>
+  <p>PyGame from Zero — Good luck tomorrow! 🎮 You've got this.</p>
 </footer>
 
 </body>
